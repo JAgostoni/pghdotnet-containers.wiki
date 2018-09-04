@@ -1,5 +1,5 @@
 # Local Environment Setup
-
+For a simple local debugging experience, get the required local infrastructure up and running as follows.
 
 ## Get a local ActiveMQ Service Running
 To communicate between micro services, this example will use Apache ActiveMQ running in a Docker container
