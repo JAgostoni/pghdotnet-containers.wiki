@@ -9,6 +9,9 @@ Start with the pre-requisites [prerequisutes](https://github.com/JAgostoni/pghdo
 
 Next, start with getting the Active MQ and Redis containers up by following the [Local Setup guide](https://github.com/JAgostoni/pghdotnet-containers/wiki/Local-Setup).
 
+## Labs
+Coming Soon!
+
 ## Feedback
 Please let me know what works, what doesn't, what could be better. [Create a new Issue](https://github.com/JAgostoni/pghdotnet-containers/issues/new) to start the discussion!
 
