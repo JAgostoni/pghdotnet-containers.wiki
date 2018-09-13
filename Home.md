@@ -8,3 +8,9 @@ Learn a little bit about the history and design around micro-services and contai
 Start with the pre-requisites [prerequisutes](https://github.com/JAgostoni/pghdotnet-containers/wiki/Prerequisites) guide making sure you can at least get a local Docker and .NET Core SDK environment running.  Kubernetes would be the icing on the cake.
 
 Next, start with getting the Active MQ and Redis containers up by following the [Local Setup guide](https://github.com/JAgostoni/pghdotnet-containers/wiki/Local-Setup).
+
+## Feedback
+Please let me know what works, what doesn't, what could be better. [Create a new Issue](https://github.com/JAgostoni/pghdotnet-containers/issues/new) to start the discussion!
+
+## Disclaimer
+This is ONE approach to microservices, this is ONE way to use Docker containers and ONE way to leverage Kubernetes. There are lots of approaches, methods and best practices and your ideas may be even better! [Log an Issue](https://github.com/JAgostoni/pghdotnet-containers/issues/new) if you want to discuss different ideas!
