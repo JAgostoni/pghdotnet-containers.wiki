@@ -26,3 +26,5 @@ To store cached "products" for fast retrieval we'll need a Redis cache service u
 
 2. Run an instance, exposing the correct ports: 
 `docker run -d -p 6379:6379 --name netug-redis --network netug redis`
+3. Open the redis-cli to confirm everything is working:
+`docker exec -it netug-redis redis-cli`
