@@ -1,4 +1,4 @@
-# Pre-Requisites
+# Prerequisites
 You're going to need a local Docker setup, git, a code editor and a Kubernetes installation to fully use this sample code.  Since everything is cross platform you should be able to use Windows, macOS or Linux.
 
 ## Docker on Windows / macOS / Linux
