@@ -41,5 +41,19 @@ There are a couple sites that will allow you to setup a Kubernetes cluster in se
 ### Cloud Services
 Just pick a cloud service and roll with it! Most offer free trial credits.
 
+[Azure Kubernetes Service (AKS)](https://docs.microsoft.com/en-us/azure/aks/)
 
+[Google Kubernetes Engine (GKE)](https://cloud.google.com/kubernetes-engine/)
 
+[Amazon Elastic Kubernetes Service (EKS)](https://aws.amazon.com/eks/)
+
+### Container Registries
+In order for these remote Kubernetes services to pull your custom Docker images, you'll need to host them somewhere. There are LOTS of options.  I suggest choosing one from the same cloud provider or using Docker Hub.  Nearly all have some level of free tier.
+
+[Docker Hub](https://hub.docker.com/)
+
+[Azure Container Registry](https://docs.microsoft.com/en-us/azure/container-registry/)
+
+[Google Container Registry](https://cloud.google.com/container-registry/)
+
+[Amazon Elastic Container Registry](https://aws.amazon.com/ecr/)
