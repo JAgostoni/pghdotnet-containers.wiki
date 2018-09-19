@@ -25,3 +25,19 @@ So what's the problem? Nothing, if you are having a problem.  But...
 Plenty of ways to resolve the issues above but they all boil down to isolation/scale boundaries (or service boundaries or volatility boundaries, etc.).
 
 ## The Microservices Way
+There are plenty of [articles](https://en.wikipedia.org/wiki/Microservices), books, papers and talks on the benefits of microservices but in a practical sense they are:
+
+* Smaller. But they don't have to be tiny.
+* Container fewer (many times 1) responsibilities
+* Have a small number of dependencies (again, sometimes just one)
+* Communicate _indirectly_ with other services
+* Are tested, deployed and scaled automatically
+* Resilient. Embrace faults and failures and self-heal.
+
+Consider...
+
+<< diagram >>
+
+In the above diagram, boundaries have been drawn around functionally similar parts of the application and storage services are now whole contained within those boundaries and ARE NOT SHARED with other services. This may or may not represent the final number of services but simply indicates how the different services must be isolated from each other.
+
+With such a design, services are now specialized to their need (using Azure Search for searching, Redis for high-speed retrieval of read-only product data, etc.) and can scale according to very specific needs of the users. For example, the relational database managing content for the content authors cannot scale as easily as a Redis database can.  Lastly, note that changes are propagated across the boundaries, in this case, using queues to isolate outages between service layers.
