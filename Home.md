@@ -15,6 +15,7 @@ Run through the following exercises for a quick-start on packaging up .NET micro
 ### Microservices
 [Start Here](https://github.com/JAgostoni/pghdotnet-containers/wiki/Microservices:-Intro) to get some background on microservices.
 
+[Continue here](https://github.com/JAgostoni/pghdotnet-containers/wiki/Microservices:-Lab) to run through the sample app's microservices model.
 ### Docker
 ...
 
