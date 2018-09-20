@@ -11,7 +11,7 @@ For many years we've built web applications on a three-ish tier architecture (fr
 
 Consider the following:
 
-<< diagram >>
+![The Monolith](https://github.com/JAgostoni/pghdotnet-containers/blob/master/content/monolith.png)
 
 You have a user, that user has a need (for a new USB charger) so you build a website. Of course, you want to do the right thing so you build an API layer to serve up search results and product details. Then, you need a back-end database, normalized of course, to house the product information.
 
@@ -36,7 +36,7 @@ There are plenty of [articles](https://en.wikipedia.org/wiki/Microservices), boo
 
 Consider...
 
-<< diagram >>
+![Microservices](https://github.com/JAgostoni/pghdotnet-containers/blob/master/content/microservices.png)
 
 In the above diagram, boundaries have been drawn around functionally similar parts of the application and storage services are now whole contained within those boundaries and ARE NOT SHARED with other services. This may or may not represent the final number of services but simply indicates how the different services must be isolated from each other.
 
