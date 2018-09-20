@@ -1,4 +1,3 @@
-# Local Environment Setup
 For a simple local debugging experience, get the required local infrastructure up and running as follows.
 
 ## Create a Docker network for this sample
