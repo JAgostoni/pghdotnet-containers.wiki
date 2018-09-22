@@ -10,7 +10,7 @@ Assuming you have run through the [Local Setup](https://github.com/JAgostoni/pgh
 
 You'll find several projects in folders, this lab starts in the publisher-api folder so open a command prompt / shell to that location as well as your favorite code editor.
 
-## Publisher API
+## I. Publisher API
 This API simulates what would be needed for a content publisher to add or update products in the product catalog.
 1. **Inspect at the Controllers\ProductsController.cs class**
    1. Note that this controller contains only one method. In a future implementation it may contain just a handful.
@@ -32,7 +32,7 @@ This API simulates what would be needed for a content publisher to add or update
    2. Confirm that a new topic exists called `VirtualTopic.product-updates`
    3. As this is not a durable topic or queue, without any consumers messages posted will be acknowledged and discarded
 
-## Products Receiver
+## II. Products Receiver
 This console application subscribes to the product-updates topic created above and ensure that product exists in a Redis in-memory database. Open your favorite editor and command prompt / shell to the products-receiver folder.
 
 1. **Inspect the Program.cs class**
@@ -59,3 +59,19 @@ This console application subscribes to the product-updates topic created above a
    5. Retrieve the product `get test-product`
    6. You should see the JSON representation of the product returned
 
+## III. Publisher API
+This API simulates what might be required to serve high-speed search results and products detail pages. Open your favorite editor and command prompt / shell to the portal-api folder.
+1. **Inspect at the Controllers\ProductController.cs class**!
+   1. Note that this controller contains only TWO methods. One for searching and one for getting the details.  No updates
+   2. As in the previous examples, environment variables are used to inject configuration details.
+   3. The Find method does a sub-string search against the Redis key. In a real environment, this would most likely be serviced by a search service or appliance (Azure Search, Elastisearch, Solr, etc.)
+   4. The Get method simply returns the JSON content from the Redis database
+3. **Prereq Check**
+   1. Make sure the Redis database [service is running](https://github.com/JAgostoni/pghdotnet-containers/tree/master/redis)
+   2. If you have restarted the Redis container after finishing the previous demos it will be empty. You will need to re-run the previous demo(s) to get sample data
+4. **Test the service**
+   1. Restore dependencies: `dotnet restore`
+   2. Build then run a local instance: `dotnet run`
+   3. Using an API test app (like Postman) find the test product
+      1. URL: http://localhost:5000/api/product/find/test
+      2. One or more JSON objects should be return for any matching products
