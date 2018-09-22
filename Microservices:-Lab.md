@@ -31,3 +31,29 @@ This API simulates what would be needed for a content publisher to add or update
    1. Open the Active MQ admin panel, select topics `http://localhost:8161/admin/topics.jsp`
    2. Confirm that a new topic exists called VirtualTopic.product-updates
    3. As this is not a durable topic or queue, without any consumers messages posted will be acknowledged and discarded
+
+## Products Receiver
+This console application subscribes to the product-updates topic created above and ensure that product exists in a Redis in-memory database. Open your favorite editor and command prompt / shell to the products-receiver folder.
+
+1. **Inspect the Program.cs class**
+   1. Similar to the publisher API, this class is looking for configuration information in Environment variables to be injected later.
+   2. This code is simpler than it looks: 
+      1. It creates a listener against the product-updates topic 
+      2. For each message received, it updates that product, using the slug as a key, in Redis
+3. **Prereq Check**
+   1. Make sure Active MQ is [setup and running locally](https://github.com/JAgostoni/pghdotnet-containers/tree/master/amq)
+   2. Make sure the Redis database [service is running](https://github.com/JAgostoni/pghdotnet-containers/tree/master/redis)
+4. **Test the receiver**
+   1. Restore dependencies: `dotnet restore`
+   2. Build then run a local instance: `dotnet run`
+   3. Using an API test app (like Postman) post the sample product to the publisher API
+      1. Ensure the API is running
+      2. URL: http://localhost:5000/api/products
+      3. Content-Type: application/json
+      4. Body: `{ "Slug": "test-product", "Name": "TestProduct", "Description": "Test Description" }`
+5. **Verify the results**
+   1. Open the Active MQ admin panel, select queues `http://localhost:8161/admin/queues.jsp`
+   2. Confirm that a new queue exists called Consumer.product-receiver.VirtualTopic.product-updates
+   3. Now that the queue exists, any future messages published will be brokered to this queue and stored until the products receiver pick it up
+   4. Open the redis CLI: `docker exec -it netug-redis redis-cli`
+
