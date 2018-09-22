@@ -28,4 +28,6 @@ This API simulates what would be needed for a content publisher to add or update
       2. Content-Type: application/json
       3. Body: `{ "Slug": "test-product", "Name": "TestProduct", "Description": "Test Description" }`
 5. **Verify the results**
-   1. Open the Active MQ admin panel
+   1. Open the Active MQ admin panel, select topics `http://localhost:8161/admin/topics.jsp`
+   2. Confirm that a new topic exists called VirtualTopic.product-updates
+   3. As this is not a durable topic or queue, without any consumers messages posted will be acknowledged and discarded
