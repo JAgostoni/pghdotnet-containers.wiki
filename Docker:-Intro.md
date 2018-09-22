@@ -1,0 +1,1 @@
+To push toward deployment automation and efficiency, Docker is used as a containerization technology in this project. I recommend running through the Microservice [Intro](https://github.com/JAgostoni/pghdotnet-containers/wiki/Microservices:-Intro) and [Lab](https://github.com/JAgostoni/pghdotnet-containers/wiki/Microservices:-Lab) prior to moving on to this section.
