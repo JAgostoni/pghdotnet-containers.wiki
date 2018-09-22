@@ -41,10 +41,15 @@ There are a couple sites that will allow you to setup a Kubernetes cluster in se
 Just pick a cloud service and roll with it! Most offer free trial credits.
 
 [Azure Kubernetes Service (AKS)](https://docs.microsoft.com/en-us/azure/aks/)
+You can run a single node Kubernetes cluster using the B1S VM size for free (for a year)!
 
 [Google Kubernetes Engine (GKE)](https://cloud.google.com/kubernetes-engine/)
+You can run a single node Kubernetes cluster using the f1-micro size for free (forever)!
 
 [Amazon Elastic Kubernetes Service (EKS)](https://aws.amazon.com/eks/)
+You can run a single node Kubernetes cluster using the t2.micro size for free (for a year)!
+
+
 
 ### Container Registries
 In order for these remote Kubernetes services to pull your custom Docker images, you'll need to host them somewhere. There are LOTS of options.  I suggest choosing one from the same cloud provider or using Docker Hub.  Nearly all have some level of free tier.
