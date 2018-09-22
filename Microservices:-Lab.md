@@ -18,6 +18,14 @@ This API simulates what would be needed for a content publisher to add or update
 2. **Inspect the NewProductQueue.cs file**
    1. Notice how the class is looking for configuration information in an Environment variable.  This is how we will inject configuration details later
    2. This client creates a Topic (Virtual Topic to be specific) allowing more than one subscriber to get product updates
-3. **Test the service**
+3. **Prereq Check**
+   1. Make sure Active MQ is [setup and running locally](https://github.com/JAgostoni/pghdotnet-containers/tree/master/amq)
+4. **Test the service**
    1. Restore dependencies: `dotnet restore`
    2. Build then run a local instance: `dotnet run`
+   3. Using an API test app (like Postman) post the sample product to the API
+      1. URL: http://localhost:5000/api/products
+      2. Content-Type: application/json
+      3. Body: `{ "Slug": "test-product", "Name": "TestProduct", "Description": "Test Description" }`
+5. **Verify the results**
+   1. Open the Active MQ admin panel
