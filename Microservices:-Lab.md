@@ -28,8 +28,8 @@ This API simulates what would be needed for a content publisher to add or update
       2. Content-Type: application/json
       3. Body: `{ "Slug": "test-product", "Name": "TestProduct", "Description": "Test Description" }`
 5. **Verify the results**
-   1. Open the Active MQ admin panel, select topics `http://localhost:8161/admin/topics.jsp`
-   2. Confirm that a new topic exists called VirtualTopic.product-updates
+   1. Open the Active MQ admin panel, select topics [http://localhost:8161/admin/topics.jsp](http://localhost:8161/admin/topics.jsp)
+   2. Confirm that a new topic exists called `VirtualTopic.product-updates`
    3. As this is not a durable topic or queue, without any consumers messages posted will be acknowledged and discarded
 
 ## Products Receiver
@@ -52,8 +52,10 @@ This console application subscribes to the product-updates topic created above a
       3. Content-Type: application/json
       4. Body: `{ "Slug": "test-product", "Name": "TestProduct", "Description": "Test Description" }`
 5. **Verify the results**
-   1. Open the Active MQ admin panel, select queues `http://localhost:8161/admin/queues.jsp`
-   2. Confirm that a new queue exists called Consumer.product-receiver.VirtualTopic.product-updates
+   1. Open the Active MQ admin panel, select queues [http://localhost:8161/admin/queues.jsp](http://localhost:8161/admin/queues.jsp)
+   2. Confirm that a new queue exists called `Consumer.product-receiver.VirtualTopic.product-updates`
    3. Now that the queue exists, any future messages published will be brokered to this queue and stored until the products receiver pick it up
    4. Open the redis CLI: `docker exec -it netug-redis redis-cli`
+   5. Retrieve the product `get test-product`
+   6. You should see the JSON representation of the product returned
 
