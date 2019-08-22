@@ -27,7 +27,7 @@ Plenty of ways to resolve the issues above but they all boil down to isolation/s
 There are plenty of [articles](https://en.wikipedia.org/wiki/Microservices), books, papers and talks on the benefits of microservices but in a practical sense they are:
 
 * Smaller. But they don't have to be tiny.
-* Container fewer (many times 1) responsibilities
+* Contain fewer (many times 1) responsibilities
 * Have a small number of dependencies (again, sometimes just one)
 * Communicate _indirectly_ with other services
 * Are tested, deployed and scaled automatically
